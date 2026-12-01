@@ -418,3 +418,6 @@ html{scroll-behavior:smooth}
 .kk-case-quote p{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(21px,2vw,28px);line-height:1.22;font-style:italic}
 /* Значок GetCourse (qr-hidden-banner.js): на десктопе выше, чтобы не задевать навигацию справа */
 @media (min-width:769px){html body .gc-qualityreestr-school{top:100px!important}}
+/* Значок GetCourse появляется после прокрутки первого экрана */
+html body .gc-qualityreestr-school{opacity:0!important;visibility:hidden!important;transform:translateX(24px);transition:opacity .4s ease,transform .4s ease,visibility 0s linear .4s!important}
+html.kk-past-hero body .gc-qualityreestr-school{opacity:1!important;visibility:visible!important;transform:none;transition:opacity .4s ease,transform .4s ease,visibility 0s!important}

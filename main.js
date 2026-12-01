@@ -723,4 +723,17 @@
   document.addEventListener('click', function (e) {
     if (e.target.closest && e.target.closest('[data-print]')) { window.print(); }
   });
+
+  // Значок GetCourse (вкладка справа) показываем только после первого экрана
+  (function () {
+    var root = document.documentElement;
+    var hero = document.querySelector('.kk-hero-dark');
+    var check = function () {
+      var limit = (hero ? hero.offsetHeight : window.innerHeight) * 0.6;
+      root.classList.toggle('kk-past-hero', window.scrollY > limit);
+    };
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check, { passive: true });
+    check();
+  })();
 })();
