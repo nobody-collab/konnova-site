@@ -416,3 +416,5 @@ html{scroll-behavior:smooth}
 .kk-case-quote{position:relative;aspect-ratio:4/3;border-radius:18px;background:var(--accent);color:#FBF8F3;padding:22px 22px 20px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
 .kk-case-quote span{position:absolute;top:-18px;left:14px;font-family:'Cormorant Garamond',Georgia,serif;font-size:120px;line-height:1;opacity:.28}
 .kk-case-quote p{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(21px,2vw,28px);line-height:1.22;font-style:italic}
+/* Значок GetCourse (qr-hidden-banner.js): на десктопе выше, чтобы не задевать навигацию справа */
+@media (min-width:769px){html body .gc-qualityreestr-school{top:100px!important}}

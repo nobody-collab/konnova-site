@@ -180,9 +180,9 @@ window.SITE_CONFIG = {
       ],
       hrefSoon: '#readers',
       // ctaWidget — виджет GetCourse из widgets: пока у него не заполнены id и src, кнопка до выхода
-      // ведёт на ctaFallback (текст и ссылка)
+      // ведёт на ctaFallback (текст и ссылка). Сейчас это страница листа ожидания в GetCourse
       ctaWidget: 'ironWaitlist',
-      ctaFallback: { text: 'Узнать о выходе первой — в Telegram', href: 'https://t.me/katy_konnova' },
+      ctaFallback: { text: 'Добавка выйдет в январе — в лист ожидания', href: 'https://katy-konnova.ru/BAD' },
       hrefOut: '#readers',
       secondary: { text: 'Пройти тест', href: '#iron-test' },
       note: 'БАД. Не является лекарственным средством. Противопоказания: индивидуальная непереносимость компонентов, беременность, кормление грудью. Перед применением проконсультируйтесь с врачом.'
