@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://metod.katy-konnova.ru/sitemap.xml
