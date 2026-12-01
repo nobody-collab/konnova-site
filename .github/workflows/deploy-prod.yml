@@ -1,0 +1,35 @@
+# Боевой сайт (metod.katy-konnova.ru) — репозиторий nobody-collab/konnova-site.
+# В репозитории превью (konnova-site-preview) задача пропускается: там Pages собирается из ветки.
+name: Deploy prod
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    if: github.repository == 'nobody-collab/konnova-site'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      # Открыть сайт для поисковиков: в настройках репозитория переменная ALLOW_INDEX = true
+      - name: Index
+        if: vars.ALLOW_INDEX == 'true'
+        run: sed -i '/<meta name="robots" content="noindex, nofollow">/d' index.html
+      - name: Bundle
+        run: mkdir _site && cp -R index.html styles.css main.js config.js assets _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
