@@ -55,6 +55,12 @@ window.SITE_CONFIG = {
       title: 'Лист ожидания книги «Лёгкая Я»',
       id: 'a9a7f2db3ba28a366b2d612bc93e9cd8a015599b',
       src: 'https://katy-konnova.ru/pl/lite/widget/script?id=1688196'
+    },
+    // Лист ожидания добавки — виджет-форма GetCourse. [Ждём от команды id и src]
+    ironWaitlist: {
+      title: 'Лист ожидания: синергетический комплекс с железом',
+      id: '',
+      src: ''
     }
   },
 
@@ -143,11 +149,11 @@ window.SITE_CONFIG = {
       flag: 'ironReleased',
       // photo — фото в круге вместо нарисованной баночки (необязательно)
       photo: 'assets/photos/iron.jpg',
-      photoAlt: 'Катерина с капсулой Iron Women',
+      photoAlt: 'Катерина с синергетическим комплексом с железом',
       brand: 'Absolute balance by Katy Konnova',
-      label: 'Iron women',
-      title: 'Iron Women —',
-      titleAccent: 'синергетический комплекс с железом',
+      label: 'Комплекс с железом',
+      title: 'Синергетический комплекс',
+      titleAccent: 'с железом',
       // lead — строка или список абзацев; strong — выделенная фраза под ними (необязательно)
       lead: [
         'Я создаю этот комплекс для женщин, которые устали уставать.',
@@ -166,13 +172,17 @@ window.SITE_CONFIG = {
       statusSoon: 'Выйдет в январе',
       statusOut: 'Где купить',
       ctaSoon: 'Добавка выйдет в январе — в лист ожидания',
-      ctaOut: 'Купить Iron Women на маркетплейсе',
+      ctaOut: 'Купить комплекс с железом на маркетплейсе',
       // buy — кнопки магазинов после выхода; показываются только те, у которых заполнен href
       buy: [
         { name: 'Купить на Ozon', href: '' },
         { name: 'Купить на Wildberries', href: '' }
       ],
       hrefSoon: '#readers',
+      // ctaWidget — виджет GetCourse из widgets: пока у него не заполнены id и src, кнопка до выхода
+      // ведёт на ctaFallback (текст и ссылка)
+      ctaWidget: 'ironWaitlist',
+      ctaFallback: { text: 'Узнать о выходе первой — в Telegram', href: 'https://t.me/katy_konnova' },
       hrefOut: '#readers',
       secondary: { text: 'Пройти тест', href: '#iron-test' },
       note: 'БАД. Не является лекарственным средством. Противопоказания: индивидуальная непереносимость компонентов, беременность, кормление грудью. Перед применением проконсультируйтесь с врачом.'

@@ -48,11 +48,19 @@
     var out = {};
     for (var k in p) { out[k] = p[k]; }
     out.isOut = p.flag ? !!cfg[p.flag] : !!p.released;
+    // до выхода: виджет листа ожидания, а пока его нет — запасная кнопка
+    var w = p.ctaWidget && (cfg.widgets || {})[p.ctaWidget];
+    out.widgetReady = !!(w && w.id && w.src);
+    if (!out.isOut && p.ctaWidget && !out.widgetReady && p.ctaFallback) {
+      out.ctaSoon = p.ctaFallback.text || out.ctaSoon;
+      out.hrefSoon = p.ctaFallback.href || out.hrefSoon;
+    }
     return out;
   });
   var ironSupp = supplements.filter(function (p) { return p.id === 'iron'; })[0] || supplements[0] || {};
   var texts = {
-    ironCta: ironSupp.isOut ? ironSupp.ctaOut : ironSupp.ctaSoon
+    // кнопка в результате теста ведёт к блоку добавки, поэтому до выхода — нейтральный текст
+    ironCta: ironSupp.isOut ? ironSupp.ctaOut : (ironSupp.widgetReady ? ironSupp.ctaSoon : 'Комплекс с железом — выйдет в январе')
   };
   // <a data-link="marathonForm"> — адрес из config.links; внешние ссылки открываются в новой вкладке
   document.querySelectorAll('[data-link]').forEach(function (el) {
@@ -240,7 +248,7 @@
         CTABLOCK: (function () {
           // после выхода — кнопки магазинов из buy (только с заполненной ссылкой), иначе одна кнопка
           var shops = p.isOut ? (p.buy || []).filter(function (b) { return b && b.href; }) : [];
-          if (!shops.length) { return fill(CTA_TPL, { H: esc(ctaHref), A: linkAttrs(ctaHref), T: esc(p.isOut ? p.ctaOut : p.ctaSoon) }); }
+          if (!shops.length) { return fill(CTA_TPL, { H: esc(ctaHref), A: linkAttrs(ctaHref) + (!p.isOut && p.widgetReady ? ' data-link="' + esc(p.ctaWidget) + '" aria-haspopup="dialog"' : ''), T: esc(p.isOut ? p.ctaOut : p.ctaSoon) }); }
           return shops.map(function (b, n) {
             return fill(BUY_TPL, { H: esc(b.href), A: linkAttrs(b.href), CLS: n ? '' : ' is-main', T: esc(b.name), N: b.note ? '<small>' + esc(b.note) + '</small>' : '' });
           }).join('\n');
